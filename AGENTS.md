@@ -20,6 +20,11 @@ Conventions for this dotfiles repo itself live in `.claude/CLAUDE.md`.
   emoji leads so the lines stand out at a glance, and the numbers let me
   answer by reference ("do #2"). If there is nothing for me to do, leave the
   👉 lines out entirely rather than inventing busywork.
+- **Suggest closing a finished session.** When everything in the session is
+  done (nothing in flight, nothing waiting on you, no background task still
+  running), add one more numbered action: `👉 #N Close this session`. It
+  takes the next number after any other actions, or `#1` when it is the only
+  one. Leave it out while anything is still open.
 - **Mark anything destructive with ❌.** Breaking changes, deletions, renames
   that break callers, data loss, force pushes, resource teardown: prefix them
   with ❌ in plans, replies and PR descriptions so they can't be skimmed past.
