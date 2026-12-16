@@ -73,6 +73,11 @@ Conventions for this dotfiles repo itself live in `.claude/CLAUDE.md`.
   per PR with the same emoji and words:
   `[owner/repo#42](url) 🟢 open · approvers ✅ alice 🥀 carol ⏳ bob · 🥀 approval stale · 💬 2 unanswered`.
   A cell you could not read is left as `?` and said so, never guessed.
+- **Mark Hive review comments by resolution.** When you list or mention
+  review comments that Hive (the `hivecommons-hive` GitHub app) left on a PR,
+  prefix each with `❓` while its review thread is unresolved and `✅` once
+  it is resolved. Read `isResolved` from the same `reviewThreads` GraphQL
+  query as the status table rather than guessing from the replies.
 
 ## Technology choices
 
