@@ -51,14 +51,16 @@ Conventions for this dotfiles repo itself live in `.claude/CLAUDE.md`.
     older commit (or approval dismissed by a push), `✋` changes requested,
     `💬` commented only, or `⏳` requested and not yet reviewed (a team
     request shows the team name). Write `🙋 none requested` when nobody is,
-    and `➖` when no review is required.
+    and `➖` when no review is required. Hive (see below) is not a
+    reviewer: leave it out of this column, never as `💬`.
   - **Status**: the badges that apply, joined with ` · `. Review:
     `✅ approved`, `🥀 approval stale` (commits pushed after the last
     approval, so it needs a re-approve before merge), `✋ changes requested`,
     `⏳ waiting for approval`, `🙋 needs reviewers`, `➖ no review required`.
     Activity: `💬 N unanswered` (review threads still unresolved whose last
     comment is from someone else, plus PR comments and review bodies from
-    others with no reply from me after them), `🔄 behind main`,
+    others with no reply from me after them; nothing Hive posted counts),
+    `❓ N Hive open` (unresolved review threads Hive started), `🔄 behind main`,
     `⚠️ conflicts`. Checks: `🔴 checks failing`, `🟡 checks running`.
 
   Read it fresh rather than from memory:
@@ -73,11 +75,16 @@ Conventions for this dotfiles repo itself live in `.claude/CLAUDE.md`.
   per PR with the same emoji and words:
   `[owner/repo#42](url) 🟢 open · approvers ✅ alice 🥀 carol ⏳ bob · 🥀 approval stale · 💬 2 unanswered`.
   A cell you could not read is left as `?` and said so, never guessed.
-- **Mark Hive review comments by resolution.** When you list or mention
-  review comments that Hive (the `hivecommons-hive` GitHub app) left on a PR,
-  prefix each with `❓` while its review thread is unresolved and `✅` once
-  it is resolved. Read `isResolved` from the same `reviewThreads` GraphQL
-  query as the status table rather than guessing from the replies.
+- **Mark Hive review comments by resolution.** Hive is the AI PR reviewer,
+  running as GitHub apps whose login contains `hive` and ends in `[bot]`
+  (`catalystone-hive-platform[bot]`, `catalystone-hive-main[bot]`, upstream
+  `hivecommons-hive[bot]`). When you list or mention what Hive left on a PR,
+  mark each inline review thread `❓` while it is unresolved and `✅` once
+  resolved, read from `isResolved` in the same `reviewThreads` GraphQL query
+  as the status table, never guessed from the replies. Hive's review bodies
+  and its in-place status comment (`<!-- hive:status -->`,
+  `<!-- hive-sentinel -->`) have no thread: summarise them as plain text,
+  never count them as unanswered. Never use `💬` for anything Hive posted.
 
 ## Technology choices
 
